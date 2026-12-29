@@ -108,7 +108,7 @@ try
                         Title = "Solicitud inválida",
                         Status = StatusCodes.Status400BadRequest,
                         Detail = "Los datos enviados no cumplen las validaciones requeridas.",
-                        Instance = context.HttpContext.Request.Path
+                        Instance = context.HttpContext.Request.Path.Value
                     };
 
                     var result = new BadRequestObjectResult(problem);
