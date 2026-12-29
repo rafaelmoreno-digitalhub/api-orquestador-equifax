@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "ZhzLTr/jLXI=",
+  "dgSpecHash": "RJ+BrH+qTQQ=",
   "success": true,
-  "projectFilePath": "D:\\RM\\api-orquestador-equifax\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
+  "projectFilePath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Usuario\\.nuget\\packages\\asp.versioning.abstractions\\10.2.1\\asp.versioning.abstractions.10.2.1.nupkg.sha512",
     "C:\\Users\\Usuario\\.nuget\\packages\\asp.versioning.http\\10.2.1\\asp.versioning.http.10.2.1.nupkg.sha512",
     "C:\\Users\\Usuario\\.nuget\\packages\\asp.versioning.mvc\\10.2.1\\asp.versioning.mvc.10.2.1.nupkg.sha512",
     "C:\\Users\\Usuario\\.nuget\\packages\\asp.versioning.mvc.apiexplorer\\10.2.1\\asp.versioning.mvc.apiexplorer.10.2.1.nupkg.sha512",
-    "C:\\Users\\Usuario\\.nuget\\packages\\asp.versioning.openapi\\10.2.1\\asp.versioning.openapi.10.2.1.nupkg.sha512",
+    "C:\\Users\\Usuario\\.nuget\\packages\\asp.versioning.openapi\\10.2.3\\asp.versioning.openapi.10.2.3.nupkg.sha512",
     "C:\\Users\\Usuario\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\Usuario\\.nuget\\packages\\dapper\\2.1.35\\dapper.2.1.35.nupkg.sha512",
     "C:\\Users\\Usuario\\.nuget\\packages\\fluentvalidation\\11.11.0\\fluentvalidation.11.11.0.nupkg.sha512",
@@ -57,9 +57,9 @@
       "code": "NU1902",
       "level": "Warning",
       "message": "El paquete \"MySqlConnector\" 2.4.0 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-473q-m89c-ghf8",
-      "projectPath": "D:\\RM\\api-orquestador-equifax\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
+      "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\RM\\api-orquestador-equifax\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
+      "filePath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
       "libraryId": "MySqlConnector",
       "targetGraphs": [
         "net10.0"

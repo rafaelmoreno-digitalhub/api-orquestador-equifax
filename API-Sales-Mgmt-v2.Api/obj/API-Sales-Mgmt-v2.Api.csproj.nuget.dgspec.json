@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\RM\\api-orquestador-equifax\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj": {}
+    "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj": {}
   },
   "projects": {
-    "D:\\RM\\api-orquestador-equifax\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj": {
+    "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\RM\\api-orquestador-equifax\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
+        "projectUniqueName": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
         "projectName": "API-Sales-Mgmt-v2.Api",
-        "projectPath": "D:\\RM\\api-orquestador-equifax\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
+        "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\api-sales-mgmt-v2.api\\API-Sales-Mgmt-v2.Api.csproj",
         "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
-        "outputPath": "D:\\RM\\api-orquestador-equifax\\api-sales-mgmt-v2.api\\obj\\",
+        "outputPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\api-sales-mgmt-v2.api\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,8 +33,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj": {
-                "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj"
+              "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj": {
+                "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj"
               }
             }
           }
@@ -66,7 +66,7 @@
             },
             "Asp.Versioning.OpenApi": {
               "target": "Package",
-              "version": "[10.2.1, )"
+              "version": "[10.2.3, )"
             },
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
               "target": "Package",
@@ -550,14 +550,14 @@
         }
       }
     },
-    "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj": {
+    "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj",
+        "projectUniqueName": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj",
         "projectName": "API-Sales-Mgmt-v2.Application",
-        "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj",
+        "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj",
         "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
-        "outputPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Application\\obj\\",
+        "outputPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -579,8 +579,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj": {
-                "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj"
+              "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj": {
+                "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj"
               }
             }
           }
@@ -918,14 +918,14 @@
         }
       }
     },
-    "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj": {
+    "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj",
+        "projectUniqueName": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj",
         "projectName": "API-Sales-Mgmt-v2.Domain",
-        "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj",
+        "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj",
         "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
-        "outputPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Domain\\obj\\",
+        "outputPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -1259,14 +1259,14 @@
         }
       }
     },
-    "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj": {
+    "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+        "projectUniqueName": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
         "projectName": "API-Sales-Mgmt-v2.Infrastructure",
-        "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+        "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
-        "outputPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\obj\\",
+        "outputPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -1288,8 +1288,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj": {
-                "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj"
+              "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj": {
+                "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj"
               }
             }
           }

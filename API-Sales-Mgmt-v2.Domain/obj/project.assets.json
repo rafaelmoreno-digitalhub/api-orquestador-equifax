@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj",
+      "projectUniqueName": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj",
       "projectName": "API-Sales-Mgmt-v2.Domain",
-      "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj",
+      "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Domain\\API-Sales-Mgmt-v2.Domain.csproj",
       "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
-      "outputPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Domain\\obj\\",
+      "outputPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

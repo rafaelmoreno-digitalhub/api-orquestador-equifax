@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "kRHhYxWb6hY=",
+  "dgSpecHash": "XQY+KOiiC8o=",
   "success": true,
-  "projectFilePath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+  "projectFilePath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Usuario\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\Usuario\\.nuget\\packages\\dapper\\2.1.35\\dapper.2.1.35.nupkg.sha512",
@@ -30,9 +30,9 @@
       "code": "NU1510",
       "level": "Warning",
       "message": "PackageReference Microsoft.Extensions.Hosting.Abstractions no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.",
-      "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "filePath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "libraryId": "Microsoft.Extensions.Hosting.Abstractions",
       "targetGraphs": [
         "net10.0"
@@ -42,9 +42,9 @@
       "code": "NU1510",
       "level": "Warning",
       "message": "PackageReference Microsoft.Extensions.Diagnostics.HealthChecks no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.",
-      "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "filePath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "libraryId": "Microsoft.Extensions.Diagnostics.HealthChecks",
       "targetGraphs": [
         "net10.0"
@@ -54,9 +54,9 @@
       "code": "NU1510",
       "level": "Warning",
       "message": "PackageReference Microsoft.Extensions.Configuration.Abstractions no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.",
-      "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "filePath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "libraryId": "Microsoft.Extensions.Configuration.Abstractions",
       "targetGraphs": [
         "net10.0"
@@ -66,9 +66,9 @@
       "code": "NU1510",
       "level": "Warning",
       "message": "PackageReference Microsoft.Extensions.DependencyInjection.Abstractions no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.",
-      "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "filePath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "libraryId": "Microsoft.Extensions.DependencyInjection.Abstractions",
       "targetGraphs": [
         "net10.0"
@@ -78,9 +78,9 @@
       "code": "NU1902",
       "level": "Warning",
       "message": "El paquete \"MySqlConnector\" 2.4.0 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-473q-m89c-ghf8",
-      "projectPath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "projectPath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\RM\\api-orquestador-equifax\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
+      "filePath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Infrastructure\\API-Sales-Mgmt-v2.Infrastructure.csproj",
       "libraryId": "MySqlConnector",
       "targetGraphs": [
         "net10.0"

@@ -318,15 +318,8 @@ try
             .AddPreferredSecuritySchemes("BearerAuth")
             .AddHttpAuthentication("BearerAuth", auth => { auth.Token = ""; });
 
-        var descriptions = app.DescribeApiVersions();
-        // Scalar 2.6.1 toma como documento inicial el primero registrado.
-        // Registrar las versiones en orden descendente para que v2 sea la vista inicial.
-        // v1 permanece disponible y conserva el endpoint de login.
-        for (var i = descriptions.Count - 1; i >= 0; i--)
-        {
-            var description = descriptions[i];
-            options.AddDocument(description.GroupName, description.GroupName);
-        }
+        options.AddDocument("v2", "API Sales Management v2");
+        options.AddDocument("v1", "API Sales Management v1");
     });
 
     if (!app.Environment.IsDevelopment())
