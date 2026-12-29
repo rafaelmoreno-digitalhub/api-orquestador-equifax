@@ -322,7 +322,11 @@ try
         for (var i = 0; i < descriptions.Count; i++)
         {
             var description = descriptions[i];
-            options.AddDocument(description.GroupName, description.GroupName);
+
+            // Selecciona v2 como documento inicial en Scalar cuando existen v1 y v2.
+            // El documento v1 sigue disponible para consultar el login sin modificarlo.
+            var isDefault = i == descriptions.Count - 1;
+            options.AddDocument(description.GroupName, description.GroupName, isDefault: isDefault);
         }
     });
 
