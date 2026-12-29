@@ -18,6 +18,16 @@ using API_Sales_Mgmt_v2.Application;
 using API_Sales_Mgmt_v2.Infrastructure;
 using API_Sales_Mgmt_v2.Infrastructure.Middleware;
 
+// Asigna un ejemplo JSON a los tipos de contenido de una respuesta OpenAPI.
+static void SetExample(OpenApiOperation operation, string statusCode, string exampleJson)
+{
+    if (!operation.Responses.TryGetValue(statusCode, out var response) || response.Content is null)
+        return;
+
+    foreach (var mediaType in response.Content.Values)
+        mediaType.Example = JsonNode.Parse(exampleJson);
+}
+
 // ── Serilog: logger mínimo de arranque (antes de leer appsettings) ────────────
 Serilog.Debugging.SelfLog.Enable(Console.Error);
 Log.Logger = new LoggerConfiguration()
