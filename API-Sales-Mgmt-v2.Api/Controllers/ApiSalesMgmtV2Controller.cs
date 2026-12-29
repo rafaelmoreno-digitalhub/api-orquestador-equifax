@@ -12,8 +12,8 @@ namespace API_Sales_Mgmt_v2.Api.Controllers;
 /// (Equifax) y obtener la decisión del modelo de scoring.
 /// </summary>
 [ApiController]
-[Route("api/v{version:apiVersion}/ApiSalesMgmtV2")]
-[ApiVersion(1.0)]
+[Route("api-sales-mgmt-v2/api/v{version:apiVersion}/api-sales-mgmt-v2")]
+[ApiVersion(2.0)]
 public sealed class ApiSalesMgmtV2Controller : ControllerBase
 {
     private readonly IServiceProvider _serviceProvider;
@@ -48,7 +48,7 @@ public sealed class ApiSalesMgmtV2Controller : ControllerBase
     /// <response code="401">No autorizado - token JWT inválido o ausente.</response>
     /// <response code="502">Equifax no devolvió una respuesta válida.</response>
     /// <response code="503">Integración Equifax no configurada.</response>
-    [HttpPost("consulta-Equifax")]
+    [HttpPost("consultar-informacion-crediticia")]
     [ProducesResponseType(typeof(EquifaxResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
@@ -99,7 +99,7 @@ public sealed class ApiSalesMgmtV2Controller : ControllerBase
     /// <response code="401">No autorizado - token JWT inválido o ausente.</response>
     /// <response code="502">El modelo no devolvió una respuesta válida.</response>
     /// <response code="503">Integración del modelo no configurada.</response>
-    [HttpPost("consulta-modelo")]
+    [HttpPost("calcular-decision")]
     [ProducesResponseType(typeof(ModeloResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
