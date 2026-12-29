@@ -4,5 +4,5 @@ namespace API_Sales_Mgmt_v2.Application.Interfaces;
 
 public interface IEquifaxClient
 {
-    Task<EquifaxResponse?> ConsultAsync(EquifaxRequest request, CancellationToken cancellationToken = default);
+    Task<EquifaxProviderResponse?> ConsultAsync(EquifaxRequest request, CancellationToken cancellationToken = default);
 }
