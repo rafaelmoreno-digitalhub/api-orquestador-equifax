@@ -243,13 +243,6 @@ try
     {
         options.GroupNameFormat = "'v'VVV";
         options.SubstituteApiVersionInUrl = true;
-    }).AddOpenApi(options =>
-    {
-        options.Document.AddDocumentTransformer((document, context, ct) =>
-        {
-            document.Info.Version = "1.0.0";
-            return Task.CompletedTask;
-        });
     });
 
     // ── Auth JWT (OPCIONAL) ──────────────────────────────────────────────────
@@ -288,7 +281,7 @@ try
     //   1. Llama POST /api/auth/login desde Scalar y copia el accessToken.
     //   2. Haz clic en el ícono 🔒 (esquina superior derecha) y pega el token.
     //   3. Scalar agrega "Authorization: Bearer <token>" en todos los requests.
-    app.MapOpenApi().WithDocumentPerVersion();
+    app.MapOpenApi();
     app.MapScalarApiReference(options => options
         .WithTitle(serviceName)
         .AddPreferredSecuritySchemes("BearerAuth")
