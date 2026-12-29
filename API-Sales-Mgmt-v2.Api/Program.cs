@@ -319,14 +319,13 @@ try
             .AddHttpAuthentication("BearerAuth", auth => { auth.Token = ""; });
 
         var descriptions = app.DescribeApiVersions();
-        for (var i = 0; i < descriptions.Count; i++)
+        // Scalar 2.6.1 toma como documento inicial el primero registrado.
+        // Registrar las versiones en orden descendente para que v2 sea la vista inicial.
+        // v1 permanece disponible y conserva el endpoint de login.
+        for (var i = descriptions.Count - 1; i >= 0; i--)
         {
             var description = descriptions[i];
-
-            // Selecciona v2 como documento inicial en Scalar cuando existen v1 y v2.
-            // El documento v1 sigue disponible para consultar el login sin modificarlo.
-            var isDefault = i == descriptions.Count - 1;
-            options.AddDocument(description.GroupName, description.GroupName, isDefault: isDefault);
+            options.AddDocument(description.GroupName, description.GroupName);
         }
     });
 
