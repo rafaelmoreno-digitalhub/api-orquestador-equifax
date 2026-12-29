@@ -192,10 +192,10 @@ try
 
             var path = context.Description.RelativePath?.TrimStart('/');
             var isEquifax = string.Equals(path,
-                "api-sales-mgmt-v2/api/v2/api-sales-mgmt-v2/consultar-informacion-crediticia",
+                "api-sales-management-v2/api/v2/informacion-crediticia",
                 StringComparison.OrdinalIgnoreCase);
             var isModelo = string.Equals(path,
-                "api-sales-mgmt-v2/api/v2/api-sales-mgmt-v2/calcular-decision",
+                "api-sales-management-v2/api/v2/calcular-decision",
                 StringComparison.OrdinalIgnoreCase);
 
             if (!isEquifax && !isModelo)
@@ -208,16 +208,16 @@ try
                 ? "Consultar información crediticia"
                 : "Calcular decisión de scoring";
             operation.Description = isEquifax
-                ? "Consulta la información crediticia del titular mediante la API adaptadora de Equifax. Recibe el documento y su tipo en el cuerpo de la solicitud y devuelve la respuesta del proveedor."
+                ? "Consulta la información crediticia del titular mediante la API adaptadora de Equifax. Recibe documento y tipoDocumento como parámetros de consulta y devuelve la respuesta normalizada."
                 : "Calcula la decisión de scoring a partir de los atributos obtenidos previamente de Equifax. Recibe la respuesta de Equifax en el cuerpo de la solicitud y devuelve la decisión del modelo.";
 
             SetExample(operation, "200", isEquifax
                 ? """
                   {
-                    "transactionId": "00000000-0000-0000-0000-000000000000",
-                    "status": "completed",
-                    "interconnectResponse": {
-                      "personalInformation": {
+                    "idTransaccion": "00000000-0000-0000-0000-000000000000",
+                    "estado": "completed",
+                    "respuestaInterconexion": {
+                      "informacionPersonal": {
                         "documento": "45109962",
                         "tipoDocumento": "1",
                         "nombres": "NOMBRE DE EJEMPLO"
@@ -227,7 +227,7 @@ try
                         "score_final": 338
                       }
                     },
-                    "originalTransactionId": "00000000-0000-0000-0000-000000000000"
+                    "idTransaccionOriginal": "00000000-0000-0000-0000-000000000000"
                   }
                   """
                 : """
@@ -242,7 +242,7 @@ try
               "title": "Solicitud inválida",
               "status": 400,
               "detail": "Los datos enviados no cumplen las validaciones requeridas.",
-              "instance": "/api-sales-mgmt-v2/api/v2/api-sales-mgmt-v2"
+              "instance": "/api-sales-management-v2/api/v2"
             }
             """);
             SetExample(operation, "401", """
