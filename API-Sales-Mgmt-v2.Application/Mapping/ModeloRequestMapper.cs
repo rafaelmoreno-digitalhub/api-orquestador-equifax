@@ -7,11 +7,11 @@ public static class ModeloRequestMapper
 {
     public static ModeloRequest Map(EquifaxResponse source)
     {
-        var attributes = source.InterconnectResponse.Atributos;
+        var attributes = source.RespuestaInterconexion.Atributos;
 
         return new ModeloRequest
         {
-            Dni = source.InterconnectResponse.PersonalInformation.Documento,
+            Dni = source.RespuestaInterconexion.InformacionPersonal.Documento,
             Variables = new Dictionary<string, JsonElement?>
             {
                 ["variable_2_equifax"] = GetAttribute(attributes, "score_telco"),
