@@ -3,6 +3,8 @@ using System.Text.Json.Nodes;
 using Microsoft.OpenApi;
 using Asp.Versioning;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.IdentityModel.Tokens;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
@@ -90,6 +92,33 @@ try
         {
             options.Filters.Add<ValidationFilter>();
         })
+        .ConfigureApiBehaviorOptions(options =>
+        {
+            // Mantiene el comportamiento existente para AuthController/login.
+            // Los endpoints de negocio v2 responden errores de validación con Problem Details.
+            var defaultFactory = options.InvalidModelStateResponseFactory;
+            options.InvalidModelStateResponseFactory = context =>
+            {
+                var action = context.ActionDescriptor as ControllerActionDescriptor;
+                if (action?.ControllerTypeInfo.AsType() == typeof(API_Sales_Mgmt_v2.Api.Controllers.ApiSalesMgmtV2Controller))
+                {
+                    var problem = new ValidationProblemDetails(context.ModelState)
+                    {
+                        Type = "about:blank",
+                        Title = "Solicitud inválida",
+                        Status = StatusCodes.Status400BadRequest,
+                        Detail = "Los datos enviados no cumplen las validaciones requeridas.",
+                        Instance = context.HttpContext.Request.Path
+                    };
+
+                    var result = new BadRequestObjectResult(problem);
+                    result.ContentTypes.Add("application/problem+json");
+                    return result;
+                }
+
+                return defaultFactory(context);
+            };
+        })
         .AddJsonOptions(options =>
             options.JsonSerializerOptions.Converters.Add(
                 new System.Text.Json.Serialization.JsonStringEnumConverter()));
@@ -172,6 +201,12 @@ try
             if (!isEquifax && !isModelo)
                 return Task.CompletedTask;
 
+            operation.OperationId = isEquifax
+                ? "consultar-informacion-crediticia"
+                : "calcular-decision";
+            operation.Summary = isEquifax
+                ? "Consultar información crediticia"
+                : "Calcular decisión de scoring";
             operation.Description = isEquifax
                 ? "Consulta la información crediticia del titular mediante la API adaptadora de Equifax. Recibe el documento y su tipo en el cuerpo de la solicitud y devuelve la respuesta del proveedor."
                 : "Calcula la decisión de scoring a partir de los atributos obtenidos previamente de Equifax. Recibe la respuesta de Equifax en el cuerpo de la solicitud y devuelve la decisión del modelo.";
