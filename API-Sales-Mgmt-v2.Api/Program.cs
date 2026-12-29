@@ -84,8 +84,51 @@ try
             options.JsonSerializerOptions.Converters.Add(
                 new System.Text.Json.Serialization.JsonStringEnumConverter()));
 
-    // ── OpenAPI (nativo .NET 10) ──────────────────────────────────────────────
-    builder.Services.AddOpenApi(options =>
+    // ── OpenTelemetry — trazas distribuidas ──────────────────────────────────
+    // Canal de alta performance: API → OTLP/gRPC → Jaeger → OpenSearch + Jaeger UI :16686.
+    // El exporter OTLP se activa solo cuando "OpenTelemetry:OtlpEndpoint" está configurado.
+    var serviceNameRaw = builder.Configuration["OpenTelemetry:ServiceName"];
+    var serviceName    = string.IsNullOrWhiteSpace(serviceNameRaw) ? "API_Sales_Mgmt_v2" : serviceNameRaw;
+    var otlpEndpoint = builder.Configuration["OpenTelemetry:OtlpEndpoint"];
+    var version      = builder.Configuration["App:Version"] ?? "1.0.0";
+
+    builder.Services.AddOpenTelemetry()
+        .ConfigureResource(resource => resource.AddService(
+            serviceName: serviceName,
+            serviceVersion: version,
+            serviceInstanceId: Environment.MachineName))
+        .WithTracing(tracing =>
+        {
+            tracing.AddAspNetCoreInstrumentation()
+                   .AddHttpClientInstrumentation();
+
+            if (!string.IsNullOrWhiteSpace(otlpEndpoint))
+                tracing.AddOtlpExporter(opts => opts.Endpoint = new Uri(otlpEndpoint));
+        });
+
+    // ── Application + Infrastructure (DI centralizada por capa) ──────────────
+    builder.Services.AddApplication();
+    builder.Services.AddInfrastructure(builder.Configuration);
+
+    // ── API Versioning — versión configurable desde appsettings ──────────────
+    // Los controllers usan [ApiVersion(1.0)] y ruta "api/v{version:apiVersion}/...".
+    // La versión por defecto se lee de ApiVersioning:DefaultMajorVersion y
+    // ApiVersioning:DefaultMinorVersion.
+    var apiVersionConfig = builder.Configuration.GetSection("ApiVersioning");
+    var defaultMajor      = int.TryParse(apiVersionConfig["DefaultMajorVersion"], out var maj) ? maj : 1;
+    var defaultMinor      = int.TryParse(apiVersionConfig["DefaultMinorVersion"], out var min) ? min : 0;
+
+    builder.Services.AddApiVersioning(options =>
+    {
+        options.DefaultApiVersion              = new ApiVersion(defaultMajor, defaultMinor);
+        options.AssumeDefaultVersionWhenUnspecified = true;
+        options.ReportApiVersions              = true;
+        options.ApiVersionReader               = new UrlSegmentApiVersionReader();
+    }).AddMvc().AddApiExplorer(options =>
+    {
+        options.GroupNameFormat = "'v'VVV";
+        options.SubstituteApiVersionInUrl = true;
+    }).AddOpenApi(options =>
     {
         options.AddDocumentTransformer((document, context, ct) =>
         {
@@ -186,65 +229,6 @@ try
         });
     });
 
-    static void SetExample(OpenApiOperation operation, string statusCode, string json)
-    {
-        if (operation.Responses.TryGetValue(statusCode, out var response) &&
-            response is OpenApiResponse concreteResponse)
-        {
-            foreach (var mediaType in concreteResponse.Content.Values)
-            {
-                if (mediaType is OpenApiMediaType concreteMediaType)
-                    concreteMediaType.Example = JsonNode.Parse(json);
-            }
-        }
-    }
-
-    // ── OpenTelemetry — trazas distribuidas ──────────────────────────────────
-    // Canal de alta performance: API → OTLP/gRPC → Jaeger → OpenSearch + Jaeger UI :16686.
-    // El exporter OTLP se activa solo cuando "OpenTelemetry:OtlpEndpoint" está configurado.
-    var serviceNameRaw = builder.Configuration["OpenTelemetry:ServiceName"];
-    var serviceName    = string.IsNullOrWhiteSpace(serviceNameRaw) ? "API_Sales_Mgmt_v2" : serviceNameRaw;
-    var otlpEndpoint = builder.Configuration["OpenTelemetry:OtlpEndpoint"];
-    var version      = builder.Configuration["App:Version"] ?? "1.0.0";
-
-    builder.Services.AddOpenTelemetry()
-        .ConfigureResource(resource => resource.AddService(
-            serviceName: serviceName,
-            serviceVersion: version,
-            serviceInstanceId: Environment.MachineName))
-        .WithTracing(tracing =>
-        {
-            tracing.AddAspNetCoreInstrumentation()
-                   .AddHttpClientInstrumentation();
-
-            if (!string.IsNullOrWhiteSpace(otlpEndpoint))
-                tracing.AddOtlpExporter(opts => opts.Endpoint = new Uri(otlpEndpoint));
-        });
-
-    // ── Application + Infrastructure (DI centralizada por capa) ──────────────
-    builder.Services.AddApplication();
-    builder.Services.AddInfrastructure(builder.Configuration);
-
-    // ── API Versioning — versión configurable desde appsettings ──────────────
-    // Los controllers usan [ApiVersion(1.0)] y ruta "api/v{version:apiVersion}/...".
-    // La versión por defecto se lee de ApiVersioning:DefaultMajorVersion y
-    // ApiVersioning:DefaultMinorVersion.
-    var apiVersionConfig = builder.Configuration.GetSection("ApiVersioning");
-    var defaultMajor      = int.TryParse(apiVersionConfig["DefaultMajorVersion"], out var maj) ? maj : 1;
-    var defaultMinor      = int.TryParse(apiVersionConfig["DefaultMinorVersion"], out var min) ? min : 0;
-
-    builder.Services.AddApiVersioning(options =>
-    {
-        options.DefaultApiVersion              = new ApiVersion(defaultMajor, defaultMinor);
-        options.AssumeDefaultVersionWhenUnspecified = true;
-        options.ReportApiVersions              = true;
-        options.ApiVersionReader               = new UrlSegmentApiVersionReader();
-    }).AddMvc().AddApiExplorer(options =>
-    {
-        options.GroupNameFormat = "'v'VVV";
-        options.SubstituteApiVersionInUrl = true;
-    });
-
     // ── Auth JWT (OPCIONAL) ──────────────────────────────────────────────────
     // Si "JwtSettings:Secret" está vacío, la app arranca igual: /health y endpoints
     // públicos funcionan, pero /login no puede generar tokens y los endpoints [Authorize]
@@ -281,11 +265,22 @@ try
     //   1. Llama POST /api/auth/login desde Scalar y copia el accessToken.
     //   2. Haz clic en el ícono 🔒 (esquina superior derecha) y pega el token.
     //   3. Scalar agrega "Authorization: Bearer <token>" en todos los requests.
-    app.MapOpenApi();
-    app.MapScalarApiReference(options => options
-        .WithTitle(serviceName)
-        .AddPreferredSecuritySchemes("BearerAuth")
-        .AddHttpAuthentication("BearerAuth", auth => { auth.Token = ""; }));
+    app.MapOpenApi().WithDocumentPerVersion();
+    app.MapScalarApiReference(options =>
+    {
+        options
+            .WithTitle(serviceName)
+            .AddPreferredSecuritySchemes("BearerAuth")
+            .AddHttpAuthentication("BearerAuth", auth => { auth.Token = ""; });
+
+        var descriptions = app.DescribeApiVersions();
+        for (var i = 0; i < descriptions.Count; i++)
+        {
+            var description = descriptions[i];
+            var isDefault = i == descriptions.Count - 1;
+            options.AddDocument(description.GroupName, description.GroupName, isDefault: isDefault);
+        }
+    });
 
     if (!app.Environment.IsDevelopment())
     {
