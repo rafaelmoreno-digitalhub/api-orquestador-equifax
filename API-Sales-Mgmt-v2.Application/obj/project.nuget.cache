@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "1TRgMYvi4yk=",
+  "success": true,
+  "projectFilePath": "D:\\WIN 3.0\\API-Sales-Mgmt-v2\\API-Sales-Mgmt-v2.Application\\API-Sales-Mgmt-v2.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Usuario\\.nuget\\packages\\fluentvalidation\\11.11.0\\fluentvalidation.11.11.0.nupkg.sha512",
+    "C:\\Users\\Usuario\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\11.11.0\\fluentvalidation.dependencyinjectionextensions.11.11.0.nupkg.sha512",
+    "C:\\Users\\Usuario\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.0\\microsoft.extensions.dependencyinjection.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\Usuario\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.0\\microsoft.extensions.logging.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\Usuario\\.nuget\\packages\\riok.mapperly\\4.0.0\\riok.mapperly.4.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

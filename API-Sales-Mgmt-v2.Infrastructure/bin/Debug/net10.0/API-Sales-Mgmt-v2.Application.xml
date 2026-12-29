@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>API-Sales-Mgmt-v2.Application</name>
+    </assembly>
+    <members>
+        <member name="T:API_Sales_Mgmt_v2.Application.DependencyInjection">
+            <summary>
+            Registro de dependencias de la capa Application.
+            Llamar desde Program.cs: builder.Services.AddApplication()
+            </summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Application.DTOs.EquifaxRequest">
+            <summary>Documento para consultar la información de Equifax.</summary>
+            <param name="Documento">Número del documento de identidad.</param>
+            <param name="TipoDocumento">Código del tipo de documento.</param>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Application.DTOs.EquifaxRequest.#ctor(System.String,System.String)">
+            <summary>Documento para consultar la información de Equifax.</summary>
+            <param name="Documento">Número del documento de identidad.</param>
+            <param name="TipoDocumento">Código del tipo de documento.</param>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxRequest.Documento">
+            <summary>Número del documento de identidad.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxRequest.TipoDocumento">
+            <summary>Código del tipo de documento.</summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Application.DTOs.EquifaxResponse">
+            <summary>Respuesta de consulta de Equifax.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxResponse.TransactionId">
+            <summary>Identificador de la transacción Equifax.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxResponse.Status">
+            <summary>Estado de la consulta Equifax.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxResponse.InterconnectResponse">
+            <summary>Información personal y atributos calculados.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxResponse.OriginalTransactionId">
+            <summary>Identificador original de la transacción.</summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Application.DTOs.EquifaxInterconnectResponse">
+            <summary>Datos personales y variables retornados por Equifax.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxInterconnectResponse.PersonalInformation">
+            <summary>Información de la persona consultada.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxInterconnectResponse.Atributos">
+            <summary>Atributos calculados por Equifax, conservados con sus nombres originales.</summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Application.DTOs.EquifaxPersonalInformation">
+            <summary>Información personal devuelta por Equifax.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxPersonalInformation.Documento">
+            <summary>Número del documento de identidad.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxPersonalInformation.TipoDocumento">
+            <summary>Código del tipo de documento.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.EquifaxPersonalInformation.Nombres">
+            <summary>Nombres completos de la persona.</summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Application.DTOs.ModeloRequest">
+            <summary>Request enviado a la API del modelo (POST /evaluar).</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.ModeloRequest.Dni">
+            <summary>Número de documento de identidad.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.ModeloRequest.Variables">
+            <summary>Variables de entrada del modelo, incluyendo datos geo-comerciales.</summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Application.DTOs.ModeloResponse">
+            <summary>Decisión final entregada al consumidor de la API.</summary>
+        </member>
+        <member name="P:API_Sales_Mgmt_v2.Application.DTOs.ModeloResponse.Decision">
+            <summary>Decisión calculada por el modelo.</summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Application.Interfaces.ICacheService">
+            <summary>
+            Contrato de caché. La implementación concreta (Redis) vive en Infrastructure.
+            Inyecta esta interfaz en los servicios que necesiten caché — nunca StackExchange.Redis directamente.
+            </summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Application.Interfaces.ICacheService.GetAsync``1(System.String,System.Threading.CancellationToken)">
+            <summary>Obtiene un valor del caché. Retorna null si no existe o expiró.</summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Application.Interfaces.ICacheService.SetAsync``1(System.String,``0,System.Nullable{System.TimeSpan},System.Threading.CancellationToken)">
+            <summary>Guarda un valor en el caché con tiempo de expiración opcional (default: 10 min).</summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Application.Interfaces.ICacheService.RemoveAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Elimina una entrada del caché (útil al actualizar o eliminar la entidad).</summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Application.Interfaces.ICacheService.GetOrSetAsync``1(System.String,System.Func{System.Threading.Tasks.Task{``0}},System.Nullable{System.TimeSpan},System.Threading.CancellationToken)">
+            <summary>
+            Patrón Cache-Aside: devuelve el valor cacheado si existe; si no, ejecuta <paramref name="factory"/>,
+            guarda el resultado y lo retorna. Evita escribir el patrón if/get/set manualmente en cada servicio.
+            </summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Application.Interfaces.IHttpService">
+            <summary>
+            Contrato para consumir APIs HTTP externas.
+            Implementado en Infrastructure con RestSharp.
+            </summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Application.Interfaces.IMessageBus">
+            <summary>
+            Contrato para publicar mensajes a un bus de mensajería (RabbitMQ).
+            La implementación concreta vive en Infrastructure.
+            Inyecta esta interfaz en servicios que necesiten publicar eventos o comandos asincrónicos.
+            </summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Application.Interfaces.IMessageBus.PublishAsync``1(System.String,System.String,``0,System.Threading.CancellationToken)">
+            <summary>
+            Publica un mensaje serializado como JSON en el exchange indicado.
+            </summary>
+            <param name="exchange">Nombre del exchange (vacío = default exchange).</param>
+            <param name="routingKey">Routing key (= nombre de la cola en el default exchange).</param>
+            <param name="message">Objeto a serializar y publicar.</param>
+            <param name="ct">Token para cancelar la publicación.</param>
+        </member>
+    </members>
+</doc>

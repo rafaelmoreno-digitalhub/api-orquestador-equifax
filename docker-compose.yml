@@ -1,0 +1,23 @@
+services:
+  api_sales_mgmt_v2:
+    image: mcr.microsoft.com/dotnet/aspnet:10.0
+    container_name: api_sales_mgmt_v2_api
+    working_dir: /app
+    volumes:
+      - ./publish:/app
+    entrypoint: ["dotnet", "API_Sales_Mgmt_v2.Api.dll"]
+    ports:
+      - "5001:5001"
+    environment:
+      TZ: America/Lima
+      Kestrel__Endpoints__Http__Url: "http://+:5001"
+    env_file:
+      - .env
+    networks:
+      - win_network
+
+networks:
+  win_network:
+    # Red externa compartida con el stack de observabilidad (win-services-logs-stack).
+    # Crear una sola vez con: docker network create win_network
+    external: true

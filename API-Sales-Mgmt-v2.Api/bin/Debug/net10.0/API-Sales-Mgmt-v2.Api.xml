@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>API-Sales-Mgmt-v2.Api</name>
+    </assembly>
+    <members>
+        <member name="T:API_Sales_Mgmt_v2.Api.Controllers.ApiSalesMgmtV2Controller">
+            <summary>
+            Controller principal de la API de ventas.
+            Expone endpoints de integración para consultar información crediticia
+            (Equifax) y obtener la decisión del modelo de scoring.
+            </summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Api.Controllers.ApiSalesMgmtV2Controller.#ctor(System.IServiceProvider)">
+            <summary>
+            Constructor del controller.
+            </summary>
+            <param name="serviceProvider">Proveedor de servicios para resolver clientes de integración opcionales.</param>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Api.Controllers.ApiSalesMgmtV2Controller.ConsultaEquifax(API_Sales_Mgmt_v2.Application.DTOs.EquifaxRequest,System.Threading.CancellationToken)">
+             <summary>
+             Consulta información crediticia en Equifax.
+             </summary>
+             <remarks>
+             Este endpoint actúa como proxy hacia la API adapter-equifax: reenvía el documento
+             y el tipo de documento recibidos y devuelve la respuesta sin modificar su estructura.
+            
+             El proceso incluye:
+             1. Validación de los datos de entrada (documento y tipo de documento)
+             2. Resolución del cliente HTTP de Equifax (opcional, según configuración)
+             3. Llamada a la API externa de Equifax
+             4. Retorno de la respuesta tal como la envía Equifax
+             </remarks>
+             <param name="request">Datos de la consulta: documento y tipo de documento.</param>
+             <param name="cancellationToken">Token de cancelación para la operación asíncrona.</param>
+             <returns>Respuesta con la información crediticia consultada.</returns>
+             <response code="200">Consulta procesada exitosamente. Devuelve la respuesta de Equifax sin cambios.</response>
+             <response code="400">Datos de entrada inválidos (documento o tipo de documento faltantes).</response>
+             <response code="401">No autorizado - token JWT inválido o ausente.</response>
+             <response code="502">Equifax no devolvió una respuesta válida.</response>
+             <response code="503">Integración Equifax no configurada.</response>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Api.Controllers.ApiSalesMgmtV2Controller.ConsultaModelo(API_Sales_Mgmt_v2.Application.DTOs.EquifaxResponse,System.Threading.CancellationToken)">
+             <summary>
+             Consulta el modelo de decisión con los atributos obtenidos de Equifax.
+             </summary>
+             <remarks>
+             Este endpoint recibe la respuesta completa de una consulta previa a Equifax,
+             transforma los atributos al formato requerido por el modelo y devuelve solo
+             la decisión resultante.
+            
+             El proceso incluye:
+             1. Mapeo de los atributos de Equifax al request del modelo
+             2. Resolución del cliente HTTP del modelo (opcional, según configuración)
+             3. Llamada a la API del modelo
+             4. Retorno de la decisión
+             </remarks>
+             <param name="request">Respuesta completa previamente obtenida de Equifax.</param>
+             <param name="cancellationToken">Token de cancelación para la operación asíncrona.</param>
+             <returns>Decisión enviada por el modelo.</returns>
+             <response code="200">Decisión enviada por el modelo.</response>
+             <response code="400">Datos de entrada inválidos.</response>
+             <response code="401">No autorizado - token JWT inválido o ausente.</response>
+             <response code="502">El modelo no devolvió una respuesta válida.</response>
+             <response code="503">Integración del modelo no configurada.</response>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Api.Controllers.AuthController.Login(API_Sales_Mgmt_v2.Api.Controllers.LoginRequest)">
+            <summary>Obtiene un token JWT a partir de credenciales.</summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Api.Extensions.HealthCheckEndpointExtensions.MapHealthCheckEndpoints(Microsoft.AspNetCore.Builder.WebApplication)">
+            <summary>
+            Registra el endpoint GET /health como público.
+            Configurar los checks en Infrastructure/DependencyInjection.cs.
+            </summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Api.Filters.ValidationFilter">
+            <summary>
+            Filtro que devuelve 400 Bad Request con los errores de ModelState cuando el modelo
+            no es válido, usando el shape estándar { ok, errors }. Se registra en Program.cs:
+              builder.Services.AddControllers(opts => opts.Filters.Add&lt;ValidationFilter&gt;());
+            </summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Api.Logging.API_Sales_Mgmt_v2JsonFormatter">
+            <summary>
+            Formatea cada log event como un JSON con el shape estándar de la plataforma API_Sales_Mgmt_v2.
+            Campos: timestamp, level, service, version, environment, traceId, spanId,
+                    correlationId, userId, message, exception, context{}, http{}.
+            </summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Api.Logging.API_Sales_Mgmt_v2JsonFormatter.ExtractGroup(Serilog.Events.LogEvent,System.String)">
+            <summary>
+            Extrae propiedades con prefijo "Prefix." (ej: "Context.module") o una propiedad
+            destructurada {@Prefix} (ej: {@Context}) y las agrupa en un Dictionary.
+            </summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Api.Logging.API_Sales_Mgmt_v2JsonFormatter.ExtractHttp(Serilog.Events.LogEvent)">
+            <summary>
+            Construye el objeto http{} unificando las propiedades que inyecta
+            UseSerilogRequestLogging (RequestMethod, RequestPath, StatusCode, Elapsed)
+            y las que agrega LogEnrichmentMiddleware / enrichDiagnosticContext.
+            </summary>
+        </member>
+        <member name="T:API_Sales_Mgmt_v2.Api.Middleware.LogEnrichmentMiddleware">
+             <summary>
+             Inyecta CorrelationId y UserId en el LogContext de Serilog para cada request.
+            
+             CorrelationId: toma el header "X-Correlation-Id" o genera uno nuevo (GUID corto).
+                            Lo devuelve en la respuesta como "X-Correlation-Id".
+             UserId:        extrae el claim "sub" o NameIdentifier del JWT autenticado.
+             </summary>
+        </member>
+        <member name="M:API_Sales_Mgmt_v2.Api.Middleware.LogEnrichmentMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate)">
+             <summary>
+             Inyecta CorrelationId y UserId en el LogContext de Serilog para cada request.
+            
+             CorrelationId: toma el header "X-Correlation-Id" o genera uno nuevo (GUID corto).
+                            Lo devuelve en la respuesta como "X-Correlation-Id".
+             UserId:        extrae el claim "sub" o NameIdentifier del JWT autenticado.
+             </summary>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type,System.String)">
+            <summary>
+            Generates a documentation comment ID for a property given its container type and property name.
+            Example: P:Namespace.ContainingType.PropertyName
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>
