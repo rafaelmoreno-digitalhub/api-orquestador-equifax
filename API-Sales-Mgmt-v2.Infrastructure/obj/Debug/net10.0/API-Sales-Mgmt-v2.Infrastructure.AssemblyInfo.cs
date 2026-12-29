@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("API-Sales-Mgmt-v2.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4019156506d1d996696795ae8298ad8cacfeea17")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0691fe94e238d2edfbfc8cc19ee0cbbd565f5a98")]
 [assembly: System.Reflection.AssemblyProductAttribute("API-Sales-Mgmt-v2.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("API-Sales-Mgmt-v2.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

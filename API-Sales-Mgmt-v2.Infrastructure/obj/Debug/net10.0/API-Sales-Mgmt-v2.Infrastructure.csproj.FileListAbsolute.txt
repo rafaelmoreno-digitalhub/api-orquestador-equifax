@@ -16,3 +16,22 @@ D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\
 D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\refint\API-Sales-Mgmt-v2.Infrastructure.dll
 D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.pdb
 D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\ref\API-Sales-Mgmt-v2.Infrastructure.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\bin\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.deps.json
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\bin\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\bin\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.pdb
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\bin\Debug\net10.0\API-Sales-Mgmt-v2.Application.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\bin\Debug\net10.0\API-Sales-Mgmt-v2.Domain.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\bin\Debug\net10.0\API-Sales-Mgmt-v2.Application.pdb
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\bin\Debug\net10.0\API-Sales-Mgmt-v2.Application.xml
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\bin\Debug\net10.0\API-Sales-Mgmt-v2.Domain.pdb
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.csproj.AssemblyReference.cache
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.AssemblyInfoInputs.cache
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.AssemblyInfo.cs
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.csproj.CoreCompileInputs.cache
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.sourcelink.json
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sale.42E5D30D.Up2Date
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\refint\API-Sales-Mgmt-v2.Infrastructure.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\API-Sales-Mgmt-v2.Infrastructure.pdb
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Infrastructure\obj\Debug\net10.0\ref\API-Sales-Mgmt-v2.Infrastructure.dll

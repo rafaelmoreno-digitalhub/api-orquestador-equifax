@@ -10,3 +10,16 @@ D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\refint\A
 D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sales-Mgmt-v2.Domain.pdb
 D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\ref\API-Sales-Mgmt-v2.Domain.dll
 D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sale.47E7F493.Up2Date
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\bin\Debug\net10.0\API-Sales-Mgmt-v2.Domain.deps.json
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\bin\Debug\net10.0\API-Sales-Mgmt-v2.Domain.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\bin\Debug\net10.0\API-Sales-Mgmt-v2.Domain.pdb
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sales-Mgmt-v2.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sales-Mgmt-v2.Domain.AssemblyInfoInputs.cache
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sales-Mgmt-v2.Domain.AssemblyInfo.cs
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sales-Mgmt-v2.Domain.csproj.CoreCompileInputs.cache
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sales-Mgmt-v2.Domain.sourcelink.json
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sales-Mgmt-v2.Domain.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\refint\API-Sales-Mgmt-v2.Domain.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sales-Mgmt-v2.Domain.pdb
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\ref\API-Sales-Mgmt-v2.Domain.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Domain\obj\Debug\net10.0\API-Sale.47E7F493.Up2Date
