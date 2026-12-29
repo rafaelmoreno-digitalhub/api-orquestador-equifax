@@ -130,7 +130,7 @@ try
         options.SubstituteApiVersionInUrl = true;
     }).AddOpenApi(options =>
     {
-        options.AddDocumentTransformer((document, context, ct) =>
+        options.Document.AddDocumentTransformer((document, context, ct) =>
         {
             document.Info.Title = "API Sales Management v2";
             document.Info.Version = "1.0.0";
@@ -140,7 +140,7 @@ try
         });
 
         // Workaround .NET 10 y ejemplos explícitos para las operaciones de negocio.
-        options.AddOperationTransformer((operation, context, ct) =>
+        options.Document.AddOperationTransformer((operation, context, ct) =>
         {
             if (operation.Parameters != null)
             {
@@ -277,8 +277,7 @@ try
         for (var i = 0; i < descriptions.Count; i++)
         {
             var description = descriptions[i];
-            var isDefault = i == descriptions.Count - 1;
-            options.AddDocument(description.GroupName, description.GroupName, isDefault: isDefault);
+            options.AddDocument(description.GroupName, description.GroupName);
         }
     });
 
