@@ -1,4 +1,6 @@
 using System.Text;
+using System.Text.Json.Nodes;
+using Microsoft.OpenApi;
 using Asp.Versioning;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -85,8 +87,16 @@ try
     // ── OpenAPI (nativo .NET 10) ──────────────────────────────────────────────
     builder.Services.AddOpenApi(options =>
     {
-        // Workaround: NullReferenceException en XmlCommentOperationTransformer
-        // cuando metadata es null para parámetros sin ModelMetadata (.NET 10 bug)
+        options.AddDocumentTransformer((document, context, ct) =>
+        {
+            document.Info.Title = "API Sales Management v2";
+            document.Info.Version = "1.0.0";
+            document.Info.Description =
+                "API orquestadora que coordina las consultas de información crediticia en Equifax y la evaluación de decisiones mediante el modelo de scoring.";
+            return Task.CompletedTask;
+        });
+
+        // Workaround .NET 10 y ejemplos explícitos para las operaciones de negocio.
         options.AddOperationTransformer((operation, context, ct) =>
         {
             if (operation.Parameters != null)
@@ -97,9 +107,97 @@ try
                         operation.Parameters.RemoveAt(i);
                 }
             }
+
+            var path = context.Description.RelativePath?.TrimStart('/');
+            var isEquifax = string.Equals(path,
+                "api-sales-mgmt-v2/api/v2/api-sales-mgmt-v2/consultar-informacion-crediticia",
+                StringComparison.OrdinalIgnoreCase);
+            var isModelo = string.Equals(path,
+                "api-sales-mgmt-v2/api/v2/api-sales-mgmt-v2/calcular-decision",
+                StringComparison.OrdinalIgnoreCase);
+
+            if (!isEquifax && !isModelo)
+                return Task.CompletedTask;
+
+            operation.Description = isEquifax
+                ? "Consulta la información crediticia del titular mediante la API adaptadora de Equifax. Recibe el documento y su tipo en el cuerpo de la solicitud y devuelve la respuesta del proveedor."
+                : "Calcula la decisión de scoring a partir de los atributos obtenidos previamente de Equifax. Recibe la respuesta de Equifax en el cuerpo de la solicitud y devuelve la decisión del modelo.";
+
+            SetExample(operation, "200", isEquifax
+                ? """
+                  {
+                    "transactionId": "00000000-0000-0000-0000-000000000000",
+                    "status": "completed",
+                    "interconnectResponse": {
+                      "personalInformation": {
+                        "documento": "45109962",
+                        "tipoDocumento": "1",
+                        "nombres": "NOMBRE DE EJEMPLO"
+                      },
+                      "atributos": {
+                        "score_telco": 493,
+                        "score_final": 338
+                      }
+                    },
+                    "originalTransactionId": "00000000-0000-0000-0000-000000000000"
+                  }
+                  """
+                : """
+                  {
+                    "decision": "APROBADO"
+                  }
+                  """);
+
+            SetExample(operation, "400", """
+            {
+              "type": "about:blank",
+              "title": "Solicitud inválida",
+              "status": 400,
+              "detail": "Los datos enviados no cumplen las validaciones requeridas.",
+              "instance": "/api-sales-mgmt-v2/api/v2/api-sales-mgmt-v2"
+            }
+            """);
+            SetExample(operation, "401", """
+            {
+              "type": "about:blank",
+              "title": "No autorizado",
+              "status": 401,
+              "detail": "Se requiere un token JWT válido para acceder a este recurso."
+            }
+            """);
+            SetExample(operation, "502", """
+            {
+              "type": "about:blank",
+              "title": "Error en servicio dependiente",
+              "status": 502,
+              "detail": "El servicio externo no devolvió una respuesta válida."
+            }
+            """);
+            SetExample(operation, "503", """
+            {
+              "type": "about:blank",
+              "title": "Servicio no disponible",
+              "status": 503,
+              "detail": "La integración requerida no está configurada o no se encuentra disponible."
+            }
+            """);
+
             return Task.CompletedTask;
         });
     });
+
+    static void SetExample(OpenApiOperation operation, string statusCode, string json)
+    {
+        if (operation.Responses.TryGetValue(statusCode, out var response) &&
+            response is OpenApiResponse concreteResponse)
+        {
+            foreach (var mediaType in concreteResponse.Content.Values)
+            {
+                if (mediaType is OpenApiMediaType concreteMediaType)
+                    concreteMediaType.Example = JsonNode.Parse(json);
+            }
+        }
+    }
 
     // ── OpenTelemetry — trazas distribuidas ──────────────────────────────────
     // Canal de alta performance: API → OTLP/gRPC → Jaeger → OpenSearch + Jaeger UI :16686.
@@ -145,6 +243,13 @@ try
     {
         options.GroupNameFormat = "'v'VVV";
         options.SubstituteApiVersionInUrl = true;
+    }).AddOpenApi(options =>
+    {
+        options.Document.AddDocumentTransformer((document, context, ct) =>
+        {
+            document.Info.Version = "1.0.0";
+            return Task.CompletedTask;
+        });
     });
 
     // ── Auth JWT (OPCIONAL) ──────────────────────────────────────────────────
@@ -183,7 +288,7 @@ try
     //   1. Llama POST /api/auth/login desde Scalar y copia el accessToken.
     //   2. Haz clic en el ícono 🔒 (esquina superior derecha) y pega el token.
     //   3. Scalar agrega "Authorization: Bearer <token>" en todos los requests.
-    app.MapOpenApi();
+    app.MapOpenApi().WithDocumentPerVersion();
     app.MapScalarApiReference(options => options
         .WithTitle(serviceName)
         .AddPreferredSecuritySchemes("BearerAuth")
