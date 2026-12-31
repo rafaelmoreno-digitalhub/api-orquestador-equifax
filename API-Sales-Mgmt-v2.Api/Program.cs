@@ -1,6 +1,10 @@
 using System.Text;
+using System.Text.Json.Nodes;
+using Microsoft.OpenApi;
 using Asp.Versioning;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.IdentityModel.Tokens;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
@@ -15,6 +19,16 @@ using API_Sales_Mgmt_v2.Api.Middleware;
 using API_Sales_Mgmt_v2.Application;
 using API_Sales_Mgmt_v2.Infrastructure;
 using API_Sales_Mgmt_v2.Infrastructure.Middleware;
+
+// Asigna un ejemplo JSON a los tipos de contenido de una respuesta OpenAPI.
+static void SetExample(OpenApiOperation operation, string statusCode, string exampleJson)
+{
+    if (!operation.Responses.TryGetValue(statusCode, out var response) || response.Content is null)
+        return;
+
+    foreach (var mediaType in response.Content.Values)
+        mediaType.Example = JsonNode.Parse(exampleJson);
+}
 
 // ── Serilog: logger mínimo de arranque (antes de leer appsettings) ────────────
 Serilog.Debugging.SelfLog.Enable(Console.Error);
@@ -78,28 +92,36 @@ try
         {
             options.Filters.Add<ValidationFilter>();
         })
+        .ConfigureApiBehaviorOptions(options =>
+        {
+            // Mantiene el comportamiento existente para AuthController/login.
+            // Los endpoints de negocio v2 responden errores de validación con Problem Details.
+            var defaultFactory = options.InvalidModelStateResponseFactory;
+            options.InvalidModelStateResponseFactory = context =>
+            {
+                var action = context.ActionDescriptor as ControllerActionDescriptor;
+                if (action?.ControllerTypeInfo.AsType() == typeof(API_Sales_Mgmt_v2.Api.Controllers.ApiSalesMgmtV2Controller))
+                {
+                    var problem = new ValidationProblemDetails(context.ModelState)
+                    {
+                        Type = "about:blank",
+                        Title = "Solicitud inválida",
+                        Status = StatusCodes.Status400BadRequest,
+                        Detail = "Los datos enviados no cumplen las validaciones requeridas.",
+                        Instance = context.HttpContext.Request.Path.Value
+                    };
+
+                    var result = new BadRequestObjectResult(problem);
+                    result.ContentTypes.Add("application/problem+json");
+                    return result;
+                }
+
+                return defaultFactory(context);
+            };
+        })
         .AddJsonOptions(options =>
             options.JsonSerializerOptions.Converters.Add(
                 new System.Text.Json.Serialization.JsonStringEnumConverter()));
-
-    // ── OpenAPI (nativo .NET 10) ──────────────────────────────────────────────
-    builder.Services.AddOpenApi(options =>
-    {
-        // Workaround: NullReferenceException en XmlCommentOperationTransformer
-        // cuando metadata es null para parámetros sin ModelMetadata (.NET 10 bug)
-        options.AddOperationTransformer((operation, context, ct) =>
-        {
-            if (operation.Parameters != null)
-            {
-                for (int i = operation.Parameters.Count - 1; i >= 0; i--)
-                {
-                    if (operation.Parameters[i].Schema == null)
-                        operation.Parameters.RemoveAt(i);
-                }
-            }
-            return Task.CompletedTask;
-        });
-    });
 
     // ── OpenTelemetry — trazas distribuidas ──────────────────────────────────
     // Canal de alta performance: API → OTLP/gRPC → Jaeger → OpenSearch + Jaeger UI :16686.
@@ -145,6 +167,111 @@ try
     {
         options.GroupNameFormat = "'v'VVV";
         options.SubstituteApiVersionInUrl = true;
+    }).AddOpenApi(options =>
+    {
+        options.Document.AddDocumentTransformer((document, context, ct) =>
+        {
+            document.Info.Title = "API Sales Management v2";
+            document.Info.Version = "1.0.0";
+            document.Info.Description =
+                "API orquestadora que coordina las consultas de información crediticia en Equifax y la evaluación de decisiones mediante el modelo de scoring.";
+            return Task.CompletedTask;
+        });
+
+        // Workaround .NET 10 y ejemplos explícitos para las operaciones de negocio.
+        options.Document.AddOperationTransformer((operation, context, ct) =>
+        {
+            if (operation.Parameters != null)
+            {
+                for (int i = operation.Parameters.Count - 1; i >= 0; i--)
+                {
+                    if (operation.Parameters[i].Schema == null)
+                        operation.Parameters.RemoveAt(i);
+                }
+            }
+
+            var path = context.Description.RelativePath?.TrimStart('/');
+            var isEquifax = string.Equals(path,
+                "api-sales-management-v2/api/v2/informacion-crediticia",
+                StringComparison.OrdinalIgnoreCase);
+            var isModelo = string.Equals(path,
+                "api-sales-management-v2/api/v2/calcular-decision",
+                StringComparison.OrdinalIgnoreCase);
+
+            if (!isEquifax && !isModelo)
+                return Task.CompletedTask;
+
+            operation.OperationId = isEquifax
+                ? "consultar-informacion-crediticia"
+                : "calcular-decision";
+            operation.Summary = isEquifax
+                ? "Consultar información crediticia"
+                : "Calcular decisión de scoring";
+            operation.Description = isEquifax
+                ? "Consulta la información crediticia del titular mediante la API adaptadora de Equifax. Recibe documento y tipoDocumento como parámetros de consulta y devuelve la respuesta normalizada."
+                : "Calcula la decisión de scoring a partir de los atributos obtenidos previamente de Equifax. Recibe la respuesta de Equifax en el cuerpo de la solicitud y devuelve la decisión del modelo.";
+
+            SetExample(operation, "200", isEquifax
+                ? """
+                  {
+                    "idTransaccion": "00000000-0000-0000-0000-000000000000",
+                    "estado": "completed",
+                    "respuestaInterconexion": {
+                      "informacionPersonal": {
+                        "documento": "45109962",
+                        "tipoDocumento": "1",
+                        "nombres": "NOMBRE DE EJEMPLO"
+                      },
+                      "atributos": {
+                        "score_telco": 493,
+                        "score_final": 338
+                      }
+                    },
+                    "idTransaccionOriginal": "00000000-0000-0000-0000-000000000000"
+                  }
+                  """
+                : """
+                  {
+                    "decision": "APROBADO"
+                  }
+                  """);
+
+            SetExample(operation, "400", """
+            {
+              "type": "about:blank",
+              "title": "Solicitud inválida",
+              "status": 400,
+              "detail": "Los datos enviados no cumplen las validaciones requeridas.",
+              "instance": "/api-sales-management-v2/api/v2"
+            }
+            """);
+            SetExample(operation, "401", """
+            {
+              "type": "about:blank",
+              "title": "No autorizado",
+              "status": 401,
+              "detail": "Se requiere un token JWT válido para acceder a este recurso."
+            }
+            """);
+            SetExample(operation, "502", """
+            {
+              "type": "about:blank",
+              "title": "Error en servicio dependiente",
+              "status": 502,
+              "detail": "El servicio externo no devolvió una respuesta válida."
+            }
+            """);
+            SetExample(operation, "503", """
+            {
+              "type": "about:blank",
+              "title": "Servicio no disponible",
+              "status": 503,
+              "detail": "La integración requerida no está configurada o no se encuentra disponible."
+            }
+            """);
+
+            return Task.CompletedTask;
+        });
     });
 
     // ── Auth JWT (OPCIONAL) ──────────────────────────────────────────────────
@@ -183,11 +310,17 @@ try
     //   1. Llama POST /api/auth/login desde Scalar y copia el accessToken.
     //   2. Haz clic en el ícono 🔒 (esquina superior derecha) y pega el token.
     //   3. Scalar agrega "Authorization: Bearer <token>" en todos los requests.
-    app.MapOpenApi();
-    app.MapScalarApiReference(options => options
-        .WithTitle(serviceName)
-        .AddPreferredSecuritySchemes("BearerAuth")
-        .AddHttpAuthentication("BearerAuth", auth => { auth.Token = ""; }));
+    app.MapOpenApi().WithDocumentPerVersion();
+    app.MapScalarApiReference(options =>
+    {
+        options
+            .WithTitle(serviceName)
+            .AddPreferredSecuritySchemes("BearerAuth")
+            .AddHttpAuthentication("BearerAuth", auth => { auth.Token = ""; });
+
+        options.AddDocument("v2", "API Sales Management v2");
+        options.AddDocument("v1", "API Sales Management v1");
+    });
 
     if (!app.Environment.IsDevelopment())
     {

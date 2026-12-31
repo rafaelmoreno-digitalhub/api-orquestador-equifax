@@ -15,3 +15,21 @@ D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\ref
 D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.xml
 D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.pdb
 D:\WIN 3.0\API-Sales-Mgmt-v2\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\ref\API-Sales-Mgmt-v2.Application.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\bin\Debug\net10.0\API-Sales-Mgmt-v2.Application.deps.json
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\bin\Debug\net10.0\API-Sales-Mgmt-v2.Application.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\bin\Debug\net10.0\API-Sales-Mgmt-v2.Application.pdb
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\bin\Debug\net10.0\API-Sales-Mgmt-v2.Application.xml
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\bin\Debug\net10.0\API-Sales-Mgmt-v2.Domain.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\bin\Debug\net10.0\API-Sales-Mgmt-v2.Domain.pdb
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.csproj.AssemblyReference.cache
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.AssemblyInfoInputs.cache
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.AssemblyInfo.cs
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.csproj.CoreCompileInputs.cache
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.sourcelink.json
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sale.5959A8E5.Up2Date
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\refint\API-Sales-Mgmt-v2.Application.dll
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.xml
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\API-Sales-Mgmt-v2.Application.pdb
+D:\RM\api-orquestador-equifax\API-Sales-Mgmt-v2.Application\obj\Debug\net10.0\ref\API-Sales-Mgmt-v2.Application.dll

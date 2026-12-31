@@ -7,14 +7,13 @@ public sealed class EquifaxHttpClient : HttpServiceBase, IEquifaxClient
 {
     private readonly string _endpoint;
 
-    public EquifaxHttpClient(string baseUrl, string endpoint)
-        : base(baseUrl)
+    public EquifaxHttpClient(string baseUrl, string endpoint) : base(baseUrl)
     {
         _endpoint = endpoint;
     }
 
-    public Task<EquifaxResponse?> ConsultAsync(
+    public Task<EquifaxProviderResponse?> ConsultAsync(
         EquifaxRequest request,
         CancellationToken cancellationToken = default) =>
-        PostAsync<EquifaxRequest, EquifaxResponse>(_endpoint, request, cancellationToken);
+        PostAsync<EquifaxRequest, EquifaxProviderResponse>(_endpoint, request, cancellationToken);
 }
